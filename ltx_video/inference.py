@@ -139,12 +139,12 @@ def convert_prompt_to_filename(text: str, max_len: int = 20) -> str:
     current_length = 0
 
     for word in words:
-        # Add word length plus 1 for underscore (except for first word)
-        new_length = current_length + len(word)
+        # Include the hyphen between consecutive words.
+        new_length = current_length + len(word) + (1 if result else 0)
 
         if new_length <= max_len:
             result.append(word)
-            current_length += len(word)
+            current_length = new_length
         else:
             break
 
