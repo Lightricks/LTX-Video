@@ -1,4 +1,4 @@
-name: Ruff
+name: Checks
 
 on: [push]
 
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10"]
+        python-version: ["3.11"]
     steps:
     - name: Checkout repository and submodules
       uses: actions/checkout@v4
@@ -25,3 +25,11 @@ jobs:
     - name: Verify that no Black changes are required
       run: |
         black --check $(git ls-files '*.py')
+    - name: Install CPU runtime dependencies
+      run: |
+        pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+        pip install -e '.[inference,test]'
+    - name: Check runtime compatibility
+      run: |
+        python -c "import ltx_video.inference"
+        pytest tests/test_scheduler.py tests/test_transformers_compatibility.py -q

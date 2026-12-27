@@ -9,18 +9,18 @@ description = "A package for LTX-Video model"
 authors = [
     { name = "LTX-Video Team", email = "ltx-video@lightricks.com" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 readme = "README.md"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent"
 ]
 dependencies = [
-    "torch>=2.1.0",
-    "diffusers>=0.28.2",
-    "transformers>=4.47.2,<4.52.0",
+    "torch>=2.6",
+    "diffusers>=0.43.0",
+    "transformers[sentencepiece]>=5.25.0,<6.0",
     "sentencepiece>=0.1.96",
-    "huggingface-hub~=0.30",
+    "huggingface-hub>=2.4.0,<3.0",
     "einops",
     "timm"
 ]

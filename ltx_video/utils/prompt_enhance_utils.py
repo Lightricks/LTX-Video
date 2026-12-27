@@ -193,7 +193,7 @@ def _generate_image_captions(
 ) -> List[str]:
     image_caption_prompts = [system_prompt] * len(images)
     inputs = image_caption_processor(
-        image_caption_prompts, images, return_tensors="pt"
+        text=image_caption_prompts, images=images, return_tensors="pt"
     ).to(image_caption_model.device)
 
     with torch.inference_mode():
