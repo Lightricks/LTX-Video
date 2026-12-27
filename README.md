@@ -205,8 +205,12 @@ The model is accessible right away via the following links:
 ## Run locally
 
 ### Installation
-The codebase was tested with Python 3.10.5, CUDA version 12.2, and supports PyTorch >= 2.1.2.
-On macOS, MPS was tested with PyTorch 2.3.0, and should support PyTorch == 2.3 or >= 2.6.
+The codebase requires Python 3.11 or newer and PyTorch 2.6 or newer.
+
+Prompt enhancement uses the native Transformers conversion of
+[Florence-2 PromptGen](https://huggingface.co/Disty0/Florence-2-large-PromptGen-v2.0).
+Custom pipeline configs should use `Disty0/Florence-2-large-PromptGen-v2.0` for
+`prompt_enhancer_image_caption_model_name_or_path`.
 
 ```bash
 git clone https://github.com/Lightricks/LTX-Video.git

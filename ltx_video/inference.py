@@ -17,6 +17,7 @@ from transformers import (
     T5EncoderModel,
     T5Tokenizer,
     AutoModelForCausalLM,
+    AutoModelForImageTextToText,
     AutoProcessor,
     AutoTokenizer,
 )
@@ -249,15 +250,18 @@ def create_ltx_video_pipeline(
     text_encoder = text_encoder.to(device)
 
     if enhance_prompt:
-        prompt_enhancer_image_caption_model = AutoModelForCausalLM.from_pretrained(
-            prompt_enhancer_image_caption_model_name_or_path, trust_remote_code=True
+        prompt_enhancer_image_caption_model = (
+            AutoModelForImageTextToText.from_pretrained(
+                prompt_enhancer_image_caption_model_name_or_path,
+                trust_remote_code=False,
+            )
         )
         prompt_enhancer_image_caption_processor = AutoProcessor.from_pretrained(
-            prompt_enhancer_image_caption_model_name_or_path, trust_remote_code=True
+            prompt_enhancer_image_caption_model_name_or_path, trust_remote_code=False
         )
         prompt_enhancer_llm_model = AutoModelForCausalLM.from_pretrained(
             prompt_enhancer_llm_model_name_or_path,
-            torch_dtype="bfloat16",
+            dtype=torch.bfloat16,
         )
         prompt_enhancer_llm_tokenizer = AutoTokenizer.from_pretrained(
             prompt_enhancer_llm_model_name_or_path,

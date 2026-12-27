@@ -20,6 +20,7 @@ from transformers import (
     T5EncoderModel,
     T5Tokenizer,
     AutoModelForCausalLM,
+    AutoModelForImageTextToText,
     AutoProcessor,
     AutoTokenizer,
 )
@@ -267,7 +268,7 @@ class LTXVideoPipeline(DiffusionPipeline):
         transformer: Transformer3DModel,
         scheduler: DPMSolverMultistepScheduler,
         patchifier: Patchifier,
-        prompt_enhancer_image_caption_model: AutoModelForCausalLM,
+        prompt_enhancer_image_caption_model: AutoModelForImageTextToText,
         prompt_enhancer_image_caption_processor: AutoProcessor,
         prompt_enhancer_llm_model: AutoModelForCausalLM,
         prompt_enhancer_llm_tokenizer: AutoTokenizer,
